@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Chendhuu! ❤️❤️</title>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           PAGE 1 - AESTHETIC LANDING PAGE
+           ======================================== */
+        #page1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            /* Darker pastel pink gradient background */
+            background: linear-gradient(135deg, #f5d5d5 0%, #e8c4c4 50%, #d4a5a5 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            
+            z-index: 1000;
+            transition: opacity 1s ease, transform 1s ease;
+            overflow: hidden;
+        }
+
+        #page1.hidden {
+            opacity: 0;
+            transform: translateY(-100vh);
+            pointer-events: none;
+        }
+
+        /* Animated background gradient */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Main content container */
+        .content-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 30px;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Birthday title with word-by-word animation */
+        .birthday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem); /* Medium elegant size */
+            color: #c9a9a9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1),
+                         0 0 20px rgba(201, 169, 169, 0.4);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        /* Individual word styling with staggered animation */
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: wordFadeIn 1s ease forwards;
+        }
+
+        .word:nth-child(1) { animation-delay: 0.3s; }
+        .word:nth-child(2) { animation-delay: 0.6s; }
+        .word:nth-child(3) { animation-delay: 0.9s; }
+
+        @keyframes wordFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts {
+            display: inline-block;
+            opacity: 0;
+            animation: wordFadeIn 1s ease forwards 1.2s, heartBeat 1.5s ease-in-out infinite 1.2s;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Click Here button with soft glow */
+        .click-btn {
+            margin-top: 35px;
+            padding: 16px 50px;
+            font-size: 1.4rem;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, #e8c4c4, #d4a5a5);
+            border: 2px solid #fff;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(232, 196, 196, 0.4),
+                        0 0 25px rgba(212, 165, 165, 0.3),
+                        inset 0 0 15px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: buttonGlow 2.5s ease-in-out infinite;
+            opacity: 0;
+            animation: buttonGlow 2.5s ease-in-out infinite, btnAppear 0.8s ease forwards 1.5s;
+        }
+
+        .click-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(232, 196, 196, 0.6),
+                        0 0 40px rgba(212, 165, 165, 0.5),
+                        inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .click-btn:active {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% { 
+                box-shadow: 0 6px 20px rgba(232, 196, 196, 0.4),
+                            0 0 25px rgba(212, 165, 165, 0.3),
+                            inset 0 0 15px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 0 10px 30px rgba(232, 196, 196, 0.6),
+                            0 0 40px rgba(212, 165, 165, 0.5),
+                            inset 0 0 20px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        @keyframes btnAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating hearts animation - soft pastel colors */
+        .floating-heart {
+            position: absolute;
+            color: #e8c4c4;
+            font-size: 20px;
+            animation: floatHeart 4s ease-in infinite;
+            opacity: 0;
+            z-index: 5;
+            filter: drop-shadow(0 0 8px rgba(232, 196, 196, 0.6));
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1.1) rotate(360deg);
+            }
+        }
+
+        /* Balloon styling - soft pastel colors */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 65px;
+            height: 85px;
+            background: radial-gradient(circle at 30% 30%, #e8c4c4, #d4a5a5);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: balloonFloat 15s linear infinite;
+            opacity: 0.75;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(232, 196, 196, 0.3);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Individual balloon colors - muted pastels */
+        .balloon:nth-child(1) { left: 10%; animation-duration: 18s; animation-delay: 0s; background: radial-gradient(circle at 30% 30%, #e8c4c4, #d4a5a5); }
+        .balloon:nth-child(2) { left: 20%; animation-duration: 20s; animation-delay: 2s; background: radial-gradient(circle at 30% 30%, #f5d5d5, #e8c4c4); }
+        .balloon:nth-child(3) { left: 35%; animation-duration: 16s; animation-delay: 4s; background: radial-gradient(circle at 30% 30%, #f0e6d8, #e8dcc4); }
+        .balloon:nth-child(4) { left: 50%; animation-duration: 22s; animation-delay: 1s; background: radial-gradient(circle at 30% 30%, #e6d8f0, #d8c4e8); }
+        .balloon:nth-child(5) { left: 65%; animation-duration: 19s; animation-delay: 3s; background: radial-gradient(circle at 30% 30%, #d8e8f0, #c4d8e8); }
+        .balloon:nth-child(6) { left: 80%; animation-duration: 17s; animation-delay: 5s; background: radial-gradient(circle at 30% 30%, #f0e6e8, #e8d4d8); }
+        .balloon:nth-child(7) { left: 90%; animation-duration: 21s; animation-delay: 2.5s; background: radial-gradient(circle at 30% 30%, #e8f0d8, #d8e8c4); }
+
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(8deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti particles - soft colors */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            opacity: 0;
+            z-index: 2;
+            border-radius: 50%;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0.5;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* Music control button */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #e8c4c4, #d4a5a5);
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.3rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(232, 196, 196, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-control:hover {
+            transform: scale(1.12) rotate(12deg);
+            box-shadow: 0 6px 18px rgba(232, 196, 196, 0.6);
+        }
+
+        /* Birthday Photo - Bottom Right with Animation */
+        .bottom-right-photo {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 280px;
+            height: auto;
+            max-width: 35vw;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+                        0 0 0 6px rgba(255, 255, 255, 0.3),
+                        0 0 20px rgba(232, 196, 196, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            z-index: 8;
+            opacity: 0;
+            animation: photoFloatIn 1s ease forwards 2s, photoFloat 4s ease-in-out infinite 3s;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes photoFloatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes photoFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+        }
+
+        /* ========================================
+           PAGE 2 - AESTHETIC VINTAGE WISH PAGE
+           ======================================== */
+        #page2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5e6d8 0%, #e8d4c4 100%);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 1s ease;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        #page2.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Vintage wish container */
+        .wish-container {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+            background: #f9f1e8;
+            padding: 50px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25),
+                        0 0 0 8px rgba(255, 255, 255, 0.2),
+                        inset 0 0 80px rgba(160, 120, 80, 0.15);
+            border-radius: 8px;
+            transform: scale(0.85);
+            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 2px solid #e8d4c4;
+        }
+
+        #page2.visible .wish-container {
+            transform: scale(1);
+        }
+
+        /* Old paper texture effect */
+        .wish-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.12"/></svg>');
+            opacity: 0.4;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        /* Aged edges effect */
+        .wish-container::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            background: transparent;
+            box-shadow: inset 0 0 100px rgba(160, 120, 80, 0.25);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Floral corner decorations */
+        .floral-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            opacity: 0.5;
+            z-index: 5;
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .floral-corner.top-left {
+            top: 15px;
+            left: 15px;
+            transform: rotate(0deg);
+        }
+
+        .floral-corner.top-right {
+            top: 15px;
+            right: 15px;
+            transform: rotate(90deg);
+        }
+
+        .floral-corner.bottom-left {
+            bottom: 15px;
+            left: 15px;
+            transform: rotate(-90deg);
+        }
+
+        .floral-corner.bottom-right {
+            bottom: 15px;
+            right: 15px;
+            transform: rotate(180deg);
+        }
+
+        /* Wish image container - positioned at right edge */
+        .wish-image-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0;
+            animation: imageFadeIn 1s ease forwards 0.5s;
+            display: flex;
+            justify-content: flex-end; /* Align to right */
+        }
+
+        @keyframes imageFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* The wish image - adjustable size */
+        .wish-image {
+            width: 100%;
+            max-width: 450px; /* Adjustable size */
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3),
+                        0 0 0 12px rgba(255, 255, 255, 0.3),
+                        0 0 40px rgba(232, 196, 196, 0.4);
+            border: 4px solid #d4a5a5;
+            filter: sepia(20%) contrast(95%);
+        }
+
+        /* Sparkling effects */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #fff, #f9e8e8);
+            border-radius: 50%;
+            animation: sparkleTwinkle 3s ease-in-out infinite;
+            box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+        }
+
+        /* Floating hearts on page 2 */
+        .floating-heart-p2 {
+            position: absolute;
+            font-size: 22px;
+            animation: floatHeartP2 5s ease-in infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(232, 196, 196, 0.7));
+        }
+
+        @keyframes floatHeartP2 {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.6) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80vh) scale(1) rotate(360deg);
+            }
+        }
+
+        /* Back button */
+        .back-btn {
+            margin-top: 35px;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            background: transparent;
+            color: #a98878;
+            border: 2px solid #d4a5a5;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInBtn 0.8s ease forwards 1s;
+        }
+
+        @keyframes fadeInBtn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 165, 165, 0.2);
+            transform: scale(1.05);
+            border-color: #c99888;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .click-btn {
+                padding: 14px 40px;
+                font-size: 1.2rem;
+            }
+
+            .wish-container {
+                padding: 35px 25px;
+            }
+
+            .wish-image {
+                max-width: 90%;
+            }
+
+            .floral-corner {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .bottom-right-photo {
+                width: 180px !important;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .wish-image {
+                max-width: 350px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background music (optional) -->
+    <audio id="bgMusic" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music control button -->
+    <button class="music-control" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+    <!-- PAGE 1: Aesthetic Landing Page -->
+    <div id="page1">
+        <!-- Balloons -->
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+
+        <!-- Main Content Container -->
+        <div class="content-container">
+            <!-- Birthday title with word-by-word animation -->
+            <h1 class="birthday-title">
+                <span class="word">HAPPY</span>
+                <span class="word">BIRTHDAY</span>
+                <span class="word">CHENDHUU!</span>
+                <span class="hearts">❤️❤️</span>
+            </h1>
+
+            <!-- Click Here Button -->
+            <button class="click-btn" onclick="goToPage2()">Click Here ✨</button>
+        </div>
+
+        <!-- Birthday Photo - Bottom Right (adjustable) -->
+        <img src="chendhu.jpeg" alt="Birthday Celebration" class="bottom-right-photo" style="position: fixed; bottom: 20px; right: 20px; width: 250px; max-width: 40vw; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 6px rgba(255,255,255,0.3); border: 3px solid rgba(255,255,255,0.5); z-index: 999; animation: photoFloatIn 1s ease forwards 2s, photoFloat 4s ease-in-out infinite 3s;">
+    </div>
+
+    <!-- PAGE 2: Aesthetic Vintage Wish Page -->
+    <div id="page2">
+        <div class="wish-container">
+            <!-- Floral corner decorations -->
+            <div class="floral-corner top-left">🌸</div>
+            <div class="floral-corner top-right">🌿</div>
+            <div class="floral-corner bottom-left">🍃</div>
+            <div class="floral-corner bottom-right">🌺</div>
+
+            <!-- Wish Image Container -->
+            <div class="wish-image-container">
+                <!-- Sparkles container -->
+                <div id="sparkles-container"></div>
+                
+                <!-- The wish image -->
+                <img src="wish.jpeg" alt="Birthday Wish" class="wish-image">
+            </div>
+
+            <!-- Floating hearts container -->
+            <div id="hearts-p2-container"></div>
+            
+            <!-- Back button -->
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================
+           PAGE TRANSITION FUNCTIONS
+           ======================================== */
+
+        // Transition from Page 1 to Page 2
+        function goToPage2() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            // Hide Page 1 with smooth animation
+            page1.classList.add('hidden');
+
+            // Show Page 2 after delay
+            setTimeout(() => {
+                page2.classList.add('visible');
+
+                // Create aesthetic effects on Page 2
+                createSparkles();
+                createFloatingHeartsP2();
+            }, 800);
+        }
+
+        // Go back to Page 1
+        function goBack() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            page2.classList.remove('visible');
+
+            setTimeout(() => {
+                page1.classList.remove('hidden');
+            }, 800);
+        }
+
+        /* ========================================
+           MUSIC CONTROL
+           ======================================== */
+
+        let musicPlaying = false;
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+
+            if (musicPlaying) {
+                music.pause();
+                musicPlaying = false;
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicPlaying = true;
+            }
+        }
+
+        // Try to auto-play music on first user interaction
+        document.addEventListener('click', function() {
+            if (!musicPlaying) {
+                toggleMusic();
+            }
+        }, { once: true });
+
+        /* ========================================
+           FLOATING HEARTS ANIMATION (Page 1)
+           ======================================== */
+
+        function createFloatingHearts() {
+            const page1 = document.getElementById('page1');
+            const heartCount = 12;
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 3 + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 18) + 'px';
+                    page1.appendChild(heart);
+
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }, i * 350);
+            }
+        }
+
+        // Continuously create floating hearts
+        setInterval(createFloatingHearts, 2500);
+
+        /* ========================================
+           CONFETTI ANIMATION (Page 1)
+           ======================================== */
+
+        function createConfetti() {
+            const page1 = document.getElementById('page1');
+            const colors = ['#e8c4c4', '#f5d5d5', '#f0e6d8', '#e6d8f0', '#d8e8f0', '#f9e8e8'];
+            const confettiCount = 50;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+
+                // Random shapes
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else if (Math.random() > 0.5) {
+                    confetti.style.width = '12px';
+                    confetti.style.height = '8px';
+                    confetti.style.borderRadius = '3px';
+                }
+
+                page1.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // Continuous confetti
+        setInterval(createConfetti, 700);
+
+        /* ========================================
+           SPARKLES ANIMATION (Page 2)
+           ======================================== */
+
+        function createSparkles() {
+            const container = document.getElementById('sparkles-container');
+            const sparkleCount = 30;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    
+                    // Position randomly around the image area
+                    sparkle.style.left = (Math.random() * 90 + 5) + '%';
+                    sparkle.style.top = (Math.random() * 90 + 5) + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    container.appendChild(sparkle);
+                }, i * 200);
+            }
+        }
+
+        /* ========================================
+           FLOATING HEARTS ANIMATION (Page 2)
+           ======================================== */
+
+        function createFloatingHeartsP2() {
+            const container = document.getElementById('hearts-p2-container');
+            const hearts = ['❤️', '💕', '💗', '✨', '🌸'];
+            const heartCount = 15;
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart-p2';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    
+                    // Position randomly within the container
+                    heart.style.left = (Math.random() * 80 + 10) + '%';
+                    heart.style.top = (Math.random() * 80 + 10) + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heart.style.fontSize = (Math.random() * 18 + 20) + 'px';
+                    
+                    container.appendChild(heart);
+                }, i * 400);
+            }
+        }
+
+        /* ========================================
+           INITIALIZE ON PAGE LOAD
+           ======================================== */
+
+        window.addEventListener('load', () => {
+            // Start with some initial effects
+            createFloatingHearts();
+            createConfetti();
+
+            console.log('🎂 Aesthetic Birthday Website Loaded!');
+            console.log('📸 Make sure wish.jpeg is in the same folder.');
+            console.log('🎵 Add birthday-music.mp3 for optional background music.');
+        });
+    </script>
+</body>
+</html>
